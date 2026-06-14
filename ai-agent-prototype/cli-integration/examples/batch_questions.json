@@ -1,0 +1,13 @@
+# Batch Questions Example
+# File format: JSON array dengan string pertanyaan
+
+[
+  "Bagaimana workflow penerimaan barang di gudang?",
+  "Apa saja langkah-langkah penerimaan barang?",
+  "Bagaimana cara menggunakan sistem inventori?",
+  "Apa SOP penanganan komplain pelanggan?",
+  "Siapa yang bertanggung jawab untuk verifikasi barang?",
+  "Berapa lama waktu penerimaan barang?",
+  "Apa yang harus dilakukan jika terjadi kerusakan barang?",
+  "Bagaimana prosedur follow-up komplain?"
+]

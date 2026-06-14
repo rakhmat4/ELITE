@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  # Existing services (postgres, redis, weaviate, backend, frontend)
+  # ... dipindahkan ke docker-compose.yml utama
+
+  # CLI Blackbox Container
+  blackbox-cli:
+    build:
+      context: ./cli-integration
+      dockerfile: Dockerfile
+    container_name: mayora_blackbox_cli
+    environment:
+      API_URL: http://backend:8000
+      BLACKBOX_API_KEY: ${BLACKBOX_API_KEY:-}
+      BLACKBOX_WORKSPACE: mayora-ai-agent
+    volumes:
+      - ./cli-integration:/app/cli
+      - ./cli-integration/data:/app/cli/data
+    depends_on:
+      - backend
+    networks:
+      - mayora-network
+    # Jalankan dengan: docker exec mayora_blackbox_cli python main.py ask "Your question"
